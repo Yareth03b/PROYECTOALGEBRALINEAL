@@ -1,0 +1,542 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Orbitron', sans-serif;
+    background:
+        radial-gradient(circle at top,
+        #0d1b36 0%,
+        #050816 45%,
+        #02040c 100%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.contenedor-principal{
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===================================== */
+/* HEADER */
+/* ===================================== */
+
+.panel-superior{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background: rgba(5,10,20,0.45);
+    border: 1px solid rgba(0,247,255,0.35);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 20px rgba(0,247,255,0.08),
+        inset 0 0 20px rgba(0,247,255,0.03);
+}
+
+.titulo-proyecto h1{
+    color: #00f7ff;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    text-shadow:
+        0 0 10px rgba(0,247,255,0.5);
+}
+
+.titulo-proyecto p{
+    color: #90a5cf;
+    font-size: 0.85rem;
+}
+
+.estado-conexion{
+    display: flex;
+    gap: 25px;
+}
+
+.estado-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.estado-label{
+    color: #6e82aa;
+    font-size: 0.72rem;
+    margin-bottom: 5px;
+}
+
+.estado-valor{
+    color: white;
+    font-size: 0.82rem;
+}
+
+.online{
+    color: #00ff99;
+    text-shadow:
+        0 0 10px #00ff99;
+}
+
+/* ===================================== */
+/* PANEL CENTRAL */
+/* ===================================== */
+
+.panel-central{
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* ===================================== */
+/* PANELES */
+/* ===================================== */
+
+.panel{
+    background: rgba(5,10,20,0.42);
+    border: 1px solid rgba(0,247,255,0.28);
+    border-radius: 22px;
+    padding: 22px;
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 20px rgba(0,247,255,0.08),
+        inset 0 0 20px rgba(0,247,255,0.03);
+}
+
+/* ===================================== */
+/* TAMAÑOS */
+/* ===================================== */
+
+.panel-izquierdo{
+    width: 22%;
+}
+
+.panel-visual{
+    width: 56%;
+}
+
+.panel-derecho{
+    width: 22%;
+}
+
+/* ===================================== */
+/* TITULOS */
+/* ===================================== */
+
+.panel-titulo{
+    margin-bottom: 25px;
+}
+
+.panel-titulo h2{
+    color: #00f7ff;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 10px rgba(0,247,255,0.35);
+}
+
+/* ===================================== */
+/* CONTROLES */
+/* ===================================== */
+/* Contenedor del video para que no empuje el resto de controles */
+.grupo-control video {
+    width: 100%;           /* Se adapta al ancho del panel izquierdo */
+    max-width: 220px;      /* Para que no crezca demasiado hacia abajo */
+    aspect-ratio: 1 / 1;   /* Lo obligamos a ser un cuadrado perfecto */
+    object-fit: cover;     /* Recorta los bordes sobrantes para que tu cara se vea centrada */
+    border-radius: 12px;   /* Bordes redondeados para que combine con tu diseño */
+    border: 2px solid #00f2ff; /* Ese cian neón que estás usando */
+    margin: 10px 0;        /* Espaciado para que no choque con los botones */
+    display: block;
+}
+
+/* Ajuste para el botón de Tomar Foto para que no sea un botón gris feo */
+#capture {
+    width: 100%;
+    padding: 8px;
+    background: rgba(0, 242, 255, 0.1);
+    color: #00f2ff;
+    border: 1px solid #00f2ff;
+    border-radius: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+#capture:hover {
+    background: #00f2ff;
+    color: #000;
+    box-shadow: 0 0 10px #00f2ff;
+}
+.grupo-control{
+    margin-bottom: 25px;
+}
+
+.grupo-control label{
+    display: block;
+    margin-bottom: 10px;
+    color: #d9e3ff;
+    font-size: 0.85rem;
+}
+
+.grupo-control input[type="file"]{
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    background: #0d1528;
+    color: white;
+    border: 1px solid rgba(0,247,255,0.35);
+}
+
+.grupo-control input[type="range"]{
+    width: 100%;
+    cursor: pointer;
+}
+
+.grupo-control select{
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    background: #0d1528;
+    color: white;
+    border: 1px solid rgba(0,247,255,0.35);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.valor-control{
+    margin-top: 10px;
+    color: #00ff99;
+    font-size: 0.9rem;
+}
+
+/* ===================================== */
+/* BOTONES */
+/* ===================================== */
+
+.grupo-botones{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.grupo-botones button{
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    background:
+        linear-gradient(
+            135deg,
+            #00f7ff,
+            #0077ff
+        );
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.grupo-botones button:hover{
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 15px rgba(0,247,255,0.6),
+        0 0 30px rgba(0,247,255,0.2);
+}
+
+/* ===================================== */
+/* VISUALIZACIÓN */
+/* ===================================== */
+
+.contenedor-imagenes{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.original-box,
+.transformada-box{
+    flex: 1;
+}
+
+.bloque-imagen h3{
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+/* ===================================== */
+/* CONTENEDORES CUADRADOS */
+/* ===================================== */
+
+.marco-imagen{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    border: 2px solid rgba(0,247,255,0.28);
+    background:
+        linear-gradient(
+            180deg,
+            #08111f,
+            #03070f
+        );
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+        inset 0 0 20px rgba(0,247,255,0.04),
+        0 0 20px rgba(0,247,255,0.08);
+}
+
+.marco-imagen img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.marco-imagen canvas{
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: black;
+    transition: 0.25s;
+}
+
+.marco-imagen canvas:hover{
+    transform: scale(1.02);
+}
+
+.placeholder{
+    position: absolute;
+    color: #627398;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ===================================== */
+/* DATOS */
+/* ===================================== */
+
+.datos-matematicos{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dato-box{
+    background: #0d1528;
+    border: 1px solid rgba(0,247,255,0.25);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dato-label{
+    color: #dce6ff;
+    font-size: 0.78rem;
+}
+
+.dato-valor{
+    color: #00ff99;
+    font-size: 0.85rem;
+    text-shadow:
+        0 0 8px rgba(0,255,153,0.3);
+}
+
+/* ===================================== */
+/* MATRIZ */
+/* ===================================== */
+
+.matriz-box{
+    margin-bottom: 25px;
+}
+
+.matriz-box h3{
+    color: #00f7ff;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+.matriz{
+    background: #0d1528;
+    border: 1px solid rgba(0,247,255,0.3);
+    border-radius: 18px;
+    padding: 25px;
+    transition: 0.25s;
+}
+
+.matriz.activa{
+    transform: scale(1.05);
+    box-shadow:
+        0 0 20px rgba(0,247,255,0.5);
+}
+
+.fila{
+    display: flex;
+    justify-content: space-around;
+    margin: 12px 0;
+}
+
+.fila span{
+    color: #00ff99;
+    font-size: 1.5rem;
+    transition: 0.25s;
+}
+
+.matriz.activa .fila span{
+    color: white;
+    text-shadow:
+        0 0 10px #00f7ff;
+}
+.coordenadas-box{
+    margin-bottom: 25px;
+}
+
+.coordenadas-box h3{
+    color: #00f7ff;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+.coordenadas-info{
+    background: #0d1528;
+    border: 1px solid rgba(0,247,255,0.28);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.coordenadas-info p{
+    color: #00ff99;
+    margin: 10px 0;
+    font-size: 0.8rem;
+}
+
+.footer{
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(5,10,20,0.42);
+    border: 1px solid rgba(0,247,255,0.28);
+    text-align: center;
+}
+
+.footer p{
+    color: #8ea2ca;
+    margin: 5px 0;
+    font-size: 0.75rem;
+}
+
+@media(max-width: 768px){
+    .panel-superior{
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    .estado-conexion{
+        flex-direction: column;
+    }
+    .panel-central{
+        flex-direction: column;
+    }
+    .panel-izquierdo,
+    .panel-visual,
+    .panel-derecho{
+        width: 100%;
+    }
+    .contenedor-imagenes{
+        flex-direction: column;
+    }
+}
+.input-coordenadas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.input-coordenadas label {
+    color: #00ff99;
+    font-size: 0.75rem;
+    min-width: 90px;
+}
+
+.input-coordenadas input {
+    width: 50px;
+    padding: 6px 8px;
+    background: #0d1528;
+    color: #00ff99;
+    border: 1px solid rgba(0,247,255,0.4);
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.input-coordenadas input:focus {
+    outline: none;
+    box-shadow: 0 0 8px rgba(0,255,153,0.5);
+}
+
+#calcularBtn {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #ff0077, #ff4499);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#calcularBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(255,0,119,0.6);
+}
+@media (max-width: 768px) {
+    .contenedor-principal { 
+        flex-direction: column; 
+        align-items: center;
+    }
+
+    canvas {
+        max-width: 90vw; 
+        height: auto;    
+    }
+    .panel-datos, .panel-controles {
+        width: 95%;
+        margin-bottom: 20px;
+    }
+}
+#imagenOriginal, #canvasTransformado {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.marco-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #000;
+}

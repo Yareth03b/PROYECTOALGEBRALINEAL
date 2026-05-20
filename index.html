@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROTOTIPO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="contenedor-principal">
+        <header class="panel-superior">
+            <div class="titulo-proyecto">
+                <h1>APLICACIÓN DE MATRICES INVERSAS</h1>
+                <p>Cifrado digital de imagenes mediante el algoritmo de Arnold</p>
+            </div>
+            <div class="estado-conexion">
+                <div class="estado-item">
+                    <span class="estado-label">ESTADO</span>
+                    <span class="estado-valor online">EN LÍNEA</span>
+                </div>
+                <div class="estado-item">
+                    <span class="estado-label">WIFI</span>
+                    <span class="estado-valor">CONECTADO</span>
+                </div>
+                <div class="estado-item">
+                    <span class="estado-label">IP</span>
+                    <span class="estado-valor">192.168.4.1</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="panel-central">
+            <section class="panel panel-izquierdo">
+                <div class="panel-titulo">
+                    <h2>CONTROL DEL SISTEMA</h2>
+                </div>
+                <div class="grupo-control">
+                    <label for="imagenInput">Cargar Imagen</label>
+                    <input type="file" id="imagenInput" accept="image/*">
+                    <video id="player" autoplay playsinline></video>
+                    <button id="capture">TOMAR FOTO</button>
+                </div>
+                <div class="grupo-control">
+                    <label for="iteraciones">Iteraciones</label>
+                    <input type="range" id="iteraciones" min="0" max="50" value="10">
+                    <div class="valor-control">
+                        <span id="valorIteraciones">10</span>
+                    </div>
+                </div>
+                <div class="grupo-control">
+                    <label for="resolucion">Resolución Matricial</label>
+                    <select id="resolucion">
+                        <option>4 x 4</option>
+                        <option>16 x 16</option>
+                        <option>32 x 32</option>
+                        <option selected>64 x 64</option>
+                    </select>
+                </div>
+                <div class="grupo-botones">
+                    <button id="btnTransformar">APLICAR ITERACIONES</button>
+                    <button id="btnIterar">ITERAR (+1)</button>
+                    <button id="btnReset">REINICIAR SISTEMA</button>
+                    <button id="btnRestaurar">APLICAR INVERSA (-1)</button>
+                </div>
+            </section>
+
+            <section class="panel panel-visual">
+                <div class="panel-titulo">
+                    <h2>PROCESADOR VISUAL</h2>
+                </div>
+                <div class="contenedor-imagenes">
+                    <div class="bloque-imagen original-box">
+                        <h3>IMAGEN ORIGINAL</h3>
+                        <div class="marco-imagen">
+                            <img src="" id="imagenOriginal" alt="Imagen Original">
+                            <div class="placeholder">Esperando imagen...</div>
+                        </div>
+                    </div>
+                    <div class="bloque-imagen transformada-box">
+                        <h3>MATRIZ DE ARNOLD</h3>
+                        <div class="marco-imagen grande">
+                            <canvas id="canvasTransformado"></canvas>
+                            <div class="placeholder">Generando caos matemático...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel panel-derecho">
+                <div class="panel-titulo">
+                    <h2>DATOS MATEMÁTICOS</h2>
+                </div>
+                <div class="datos-matematicos">
+                    <div class="dato-box">
+                        <span class="dato-label">Determinante</span>
+                        <span class="dato-valor" id="determinanteValor">1</span>
+                    </div>
+                    <div class="dato-box">
+                        <span class="dato-label">Traza</span>
+                        <span class="dato-valor" id="trazaValor">3</span>
+                    </div>
+                    <div class="dato-box">
+                        <span class="dato-label">Iteración Actual</span>
+                        <span class="dato-valor" id="iteracionActualValor">k = 0</span>
+                    </div>
+                    <div class="dato-box">
+                        <span class="dato-label">Resolución</span>
+                        <span class="dato-valor" id="resolucionActualValor">64 x 64</span>
+                    </div>
+                </div>
+                <div class="matriz-box">
+                    <h3>MATRIZ DE Arnold</h3>
+                    <div class="matriz" id="matrizTransformacion">
+                        <div class="fila">
+                            <span id="m11">1</span>
+                            <span id="m12">1</span>
+                        </div>
+                        <div class="fila">
+                            <span id="m21">1</span>
+                            <span id="m22">2</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="coordenadas-box">
+                    <h3>TRANSFORMACIÓN DE COORDENADAS</h3>
+                    <div class="coordenadas-info">
+                        <!-- NUEVO: Inputs para usuario -->
+                        <div class="input-coordenadas">
+                            <label>Posición inicial (Fila, Col):</label>
+                            <input type="number" id="inputX" min="0" max="63" value="1" placeholder="Fila (x)">
+
+                            <input type="number" id="inputY" min="0" max="63" value="0" placeholder="Col (y)">
+                        </div>
+                        <p id="coordenadaOriginal">(x,y) = (12,5)</p>
+                        <p id="coordenadaTransformada">(x',y') = (17,22)</p>
+                    </div>
+                </div>
+                <div class="coordenadas-box" style="margin-top: 20px;">
+                    <h3>ESTEGANOGRAFÍA DE IMÁGENES (CON ARNOLD)</h3>
+                    <div class="coordenadas-info">
+
+                        <label style="display: block; margin-bottom: 8px;">1. Selecciona la Imagen Secreta:</label>
+                        <input type="file" id="imagenSecretaInput" accept="image/*"
+                            style="margin-bottom: 15px; color: #00ffcc;">
+
+                        <br>
+                        <label>2. Revelar en la iteración k =</label>
+                        <input type="number" id="iteracionClave" min="1" max="50" value="3"
+                            style="width: 50px; padding: 5px; text-align: center; margin-bottom: 15px;">
+
+                        <br>
+                        <div class="grupo-botones" style="margin-top: 10px;">
+                            <button id="btnOcultar">Entrelazar Imágenes</button>
+                        </div>
+                        <p id="textoRevelado" style="color: #00ffcc; margin-top: 10px; font-weight: bold;"></p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>FACULTAD DE INGENIERÍA</p>
+            <p>Escuela Profesional de Ingenieria de Sistemas e Informática</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
